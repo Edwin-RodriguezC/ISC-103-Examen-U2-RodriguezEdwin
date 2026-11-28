@@ -6,7 +6,7 @@ namespace CalculadoraRpn.API.Mappers
 {
     public static class OperacionMapper
     {
-        /// <summary>Convierte el resultado del motor RPN en una entidad lista para guardar (con sus pasos).</summary>
+        //Convierte el resultado del motor RPN en una entidad
         public static OperacionEntity ResultadoToEntity(string expresion, ResultadoRpn resultado)
         {
             var entity = new OperacionEntity

@@ -1,9 +1,8 @@
 namespace CalculadoraRpn.API.Operators
 {
-    /// <summary>
-    /// Clase abstracta que concentra lo común de los operadores: símbolo, nombre y descripción.
-    /// Cada clase derivada solo debe implementar el cálculo.
-    /// </summary>
+    
+    // Clase base para los operadores define el símbolo, el nombre y la descripción
+   
     public abstract class OperadorBase : IOperador
     {
         public string Simbolo { get; }
@@ -16,10 +15,10 @@ namespace CalculadoraRpn.API.Operators
             Nombre = nombre;
         }
 
-        /// <summary>Cada operador define cómo calcula (método abstracto).</summary>
+        //Cada operador define cómo calcula.
         public abstract decimal Calcular(decimal izquierdo, decimal derecho);
 
-        /// <summary>Descripción predeterminada; las clases derivadas pueden sobrescribirla.</summary>
+        
         public virtual string ObtenerDescripcion()
         {
             return $"{Nombre} ({Simbolo}): aplica la operación a dos números.";

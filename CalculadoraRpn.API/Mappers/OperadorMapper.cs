@@ -11,7 +11,7 @@ namespace CalculadoraRpn.API.Mappers
             {
                 Simbolo = operador.Simbolo,
                 Nombre = operador.Nombre,
-                // Polimorfismo: cada operador devuelve su propia descripción.
+                // Polimorfismo cada operador devuelve su propia descripción.
                 Descripcion = operador.ObtenerDescripcion()
             };
         }

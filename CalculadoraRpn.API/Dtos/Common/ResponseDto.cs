@@ -2,10 +2,10 @@ using System.Text.Json.Serialization;
 
 namespace CalculadoraRpn.API.Dtos.Common
 {
-    /// <summary>Formato estándar de todas las respuestas: status, message y data.</summary>
+    //Formato Estandar De todas las respuestas
     public class ResponseDto<T>
     {
-        // El código HTTP lo decide el servicio; no se serializa en el cuerpo.
+        // El código HTTP lo decide el servicio
         [JsonIgnore]
         public int StatusCode { get; set; }
 

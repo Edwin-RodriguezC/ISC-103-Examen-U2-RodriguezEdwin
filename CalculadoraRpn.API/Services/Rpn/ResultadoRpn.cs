@@ -1,6 +1,6 @@
 namespace CalculadoraRpn.API.Services.Rpn
 {
-    /// <summary>Resultado de evaluar una expresión RPN (válida o inválida).</summary>
+    //Resultado de evaluar una expresión RPN válida o inválida
     public class ResultadoRpn
     {
         public bool EsValida { get; set; }

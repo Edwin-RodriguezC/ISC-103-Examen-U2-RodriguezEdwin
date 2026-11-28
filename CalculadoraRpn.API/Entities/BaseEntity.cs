@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace CalculadoraRpn.API.Entities
 {
-    /// <summary>Entidad base: identificador Guid y fecha de creación para todas las entidades.</summary>
+    // Base para todas las entidades incluye un ID único 
     public abstract class BaseEntity
     {
         [Key]

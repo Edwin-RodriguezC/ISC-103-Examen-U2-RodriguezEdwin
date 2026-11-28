@@ -8,7 +8,7 @@ namespace CalculadoraRpn.API.Operators
 
         public override decimal Calcular(decimal izquierdo, decimal derecho)
         {
-            // El divisor (operando derecho) no puede ser cero.
+            // El divisor operando derecho no puede ser cero.
             if (derecho == 0m)
             {
                 throw new DivideByZeroException("No se puede dividir entre cero.");

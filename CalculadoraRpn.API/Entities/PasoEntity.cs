@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace CalculadoraRpn.API.Entities
 {
-    /// <summary>Un token procesado y el estado de la pila después de procesarlo.</summary>
+    // Estado de la pila tras procesar un token.
     [Table("pasos")]
     public class PasoEntity : BaseEntity
     {
@@ -17,7 +17,6 @@ namespace CalculadoraRpn.API.Entities
         [Column("estado_pila")]
         public string EstadoPila { get; set; } = string.Empty;
 
-        // Llave foránea y propiedad de navegación hacia la operación.
         [Column("operacion_id")]
         public Guid OperacionId { get; set; }
 

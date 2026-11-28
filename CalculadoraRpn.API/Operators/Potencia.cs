@@ -8,7 +8,7 @@ namespace CalculadoraRpn.API.Operators
 
         public override decimal Calcular(decimal izquierdo, decimal derecho)
         {
-            // Exponente entero: se calcula con decimal (exponenciación por cuadrados) para no perder precisión.
+            // Exponente entero se calcula con decimal 
             if (derecho == decimal.Truncate(derecho))
             {
                 if (Math.Abs(derecho) > int.MaxValue)
@@ -19,7 +19,7 @@ namespace CalculadoraRpn.API.Operators
                 return PotenciaEntera(izquierdo, (int)derecho);
             }
 
-            // Exponente decimal (ej. 2 0.5): decimal no tiene Pow, se usa double y se convierte.
+           
             double resultado = Math.Pow((double)izquierdo, (double)derecho);
             if (double.IsNaN(resultado) || double.IsInfinity(resultado))
             {

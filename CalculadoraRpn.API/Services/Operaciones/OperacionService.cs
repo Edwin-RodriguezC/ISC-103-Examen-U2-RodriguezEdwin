@@ -18,7 +18,7 @@ namespace CalculadoraRpn.API.Services.Operaciones
         private readonly CalculadoraDbContext _context;
         private readonly IRpnService _rpnService;
 
-        // Las dependencias llegan por constructor (inyección de dependencias).
+        // Las dependencias llegan por constructor inyección de dependencias
         public OperacionService(CalculadoraDbContext context, IRpnService rpnService)
         {
             _context = context;
@@ -29,7 +29,7 @@ namespace CalculadoraRpn.API.Services.Operaciones
         {
             var expresion = dto.Expresion.Trim();
 
-            // 1. Evaluar con el motor RPN. 2. Guardar SIEMPRE, sea válida o inválida.
+            //Guarda siempre sea valida o invalida
             var resultado = _rpnService.Evaluar(expresion);
             var entity = OperacionMapper.ResultadoToEntity(expresion, resultado);
 
@@ -103,7 +103,7 @@ namespace CalculadoraRpn.API.Services.Operaciones
                 };
             }
 
-            // Los pasos se eliminan junto con la operación (cascada configurada en el DbContext).
+            // Los pasos se eliminan junto con la operación 
             _context.Operaciones.Remove(entity);
             await _context.SaveChangesAsync();
 

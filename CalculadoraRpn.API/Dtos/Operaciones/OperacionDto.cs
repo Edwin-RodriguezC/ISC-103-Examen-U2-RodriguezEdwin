@@ -1,6 +1,6 @@
 namespace CalculadoraRpn.API.Dtos.Operaciones
 {
-    /// <summary>Salida del historial (sin pasos).</summary>
+    //Salida del historial 
     public class OperacionDto
     {
         public Guid Id { get; set; }

@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace CalculadoraRpn.API.Controllers
 {
-    /// <summary>Solo recibe la solicitud, llama al servicio y devuelve su respuesta con el código HTTP del servicio.</summary>
+    //Solo recibe la solicitud
     [ApiController]
     [Route("api/calculadora")]
     public class CalculadoraController : ControllerBase

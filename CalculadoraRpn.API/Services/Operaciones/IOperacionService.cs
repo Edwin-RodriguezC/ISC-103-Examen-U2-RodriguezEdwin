@@ -6,19 +6,19 @@ namespace CalculadoraRpn.API.Services.Operaciones
 {
     public interface IOperacionService
     {
-        /// <summary>Evalúa y guarda la expresión (válida o inválida) con sus pasos.</summary>
+        //Evalúa y guarda la expresión valida o invalida
         Task<ResponseDto<OperacionDetalleDto>> EvaluarAsync(EvaluarDto dto);
 
-        /// <summary>Historial de operaciones, de la más reciente a la más antigua.</summary>
+        //Historial de operaciones.
         Task<ResponseDto<List<OperacionDto>>> ListarAsync();
 
-        /// <summary>Una operación con sus pasos.</summary>
+        //Una operación con sus pasos.
         Task<ResponseDto<OperacionDetalleDto>> ObtenerAsync(Guid id);
 
-        /// <summary>Elimina una operación junto con sus pasos.</summary>
+        //Elimina una operación junto con sus pasos.
         Task<ResponseDto<OperacionActionResponseDto>> EliminarAsync(Guid id);
 
-        /// <summary>Operadores soportados con su símbolo y descripción.</summary>
+        
         ResponseDto<List<OperadorDto>> ObtenerOperadores();
     }
 }

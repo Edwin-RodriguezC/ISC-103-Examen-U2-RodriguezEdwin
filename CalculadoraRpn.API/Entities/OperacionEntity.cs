@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace CalculadoraRpn.API.Entities
 {
-    /// <summary>Una evaluación realizada (válida o inválida) con sus pasos.</summary>
+    //Muestra Una evaluación realizada válida o inválida
     [Table("operaciones")]
     public class OperacionEntity : BaseEntity
     {
@@ -21,7 +21,7 @@ namespace CalculadoraRpn.API.Entities
         [Column("mensaje_error")]
         public string? MensajeError { get; set; }
 
-        // Relación 1:N - una operación tiene muchos pasos.
+        
         public virtual ICollection<PasoEntity> Pasos { get; set; } = new List<PasoEntity>();
     }
 }

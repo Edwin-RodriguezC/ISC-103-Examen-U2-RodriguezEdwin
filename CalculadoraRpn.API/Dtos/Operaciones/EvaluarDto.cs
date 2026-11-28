@@ -2,7 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace CalculadoraRpn.API.Dtos.Operaciones
 {
-    /// <summary>Entrada de POST /evaluar.</summary>
+    //Entrada del Post
     public class EvaluarDto
     {
         [Display(Name = "Expresión")]

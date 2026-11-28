@@ -17,7 +17,7 @@ namespace CalculadoraRpn.API.Database
         {
             base.OnModelCreating(modelBuilder);
 
-            // Al eliminar una operación se eliminan también sus pasos (borrado en cascada).
+            // Al eliminar una operación se eliminan también sus pasos 
             modelBuilder.Entity<PasoEntity>()
                 .HasOne(p => p.Operacion)
                 .WithMany(o => o.Pasos)

@@ -7,7 +7,7 @@ namespace CalculadoraRpn.API.Services.Rpn
     {
         private readonly IReadOnlyList<IOperador> _operadores;
 
-        // Búsqueda por símbolo: así el motor no necesita un switch/if por cada operador.
+        
         private readonly Dictionary<string, IOperador> _operadoresPorSimbolo;
 
         // El contenedor de dependencias inyecta TODAS las implementaciones registradas de IOperador.
@@ -42,14 +42,14 @@ namespace CalculadoraRpn.API.Services.Rpn
             {
                 if (_operadoresPorSimbolo.TryGetValue(token, out var operador))
                 {
-                    // Operador: necesita dos valores en la pila.
+                    // Operador necesita de dos valores en la pila.
                     if (pila.Count < 2)
                     {
                         return Invalida(resultado,
                             $"Operandos insuficientes para el operador '{token}': se requieren 2 valores y la pila tiene {pila.Count}.");
                     }
 
-                    // El primero que sale es el operando derecho; el segundo, el izquierdo.
+                    // El primero que sale el derecho luego el izquierdo.
                     decimal derecho = pila.Pop();
                     decimal izquierdo = pila.Pop();
 
@@ -113,7 +113,7 @@ namespace CalculadoraRpn.API.Services.Rpn
             return resultado;
         }
 
-        // Quita ceros a la derecha (2.50 -> 2.5) para mostrar resultados limpios.
+        // Quita ceros a la derecha  para mostrar resultados limpios.
         private static decimal Normalizar(decimal valor)
         {
             return valor / 1.000000000000000000000000000000000m;
@@ -124,7 +124,7 @@ namespace CalculadoraRpn.API.Services.Rpn
             return Normalizar(valor).ToString(CultureInfo.InvariantCulture);
         }
 
-        // Pila de la base a la cima, separada por espacios. Stack<T> enumera de la cima a la base, por eso Reverse().
+        
         private static string FormatoPila(Stack<decimal> pila)
         {
             return string.Join(" ", pila.Reverse().Select(Formato));
